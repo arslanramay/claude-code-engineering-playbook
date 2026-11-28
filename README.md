@@ -1,11 +1,9 @@
-# Claude Code Engineering Playbook
+# Claude Code Engineering Playbook: CLAUDE.md Rules, Hooks and Skills, with the Reason for Each
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![PRs welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](CONTRIBUTING.md)
 
-How I run Claude Code on real projects: the rules in my global `CLAUDE.md`, the hooks that enforce some of them, and the reason behind each one.
-
-Most shared `CLAUDE.md` files are lists of instructions with no explanation. That makes them hard to adopt, because you can't tell which rules solve a problem you have. Every rule here comes with a **Why**. Take the ones whose reason matches a problem you've had, and skip the rest.
+Claude Code best practices from daily use on real projects: the rules in my global `CLAUDE.md`, the hooks that enforce some of them, and reusable skills, each with the reason behind it. Most shared `CLAUDE.md` files are instructions with no explanation, so you can't tell which ones solve a problem you have. Every rule here comes with a **Why**. Take the rules whose reason matches a problem you've had, and skip the rest.
 
 These are my preferences, built from my own projects. They're not universal truths, and they change as the tools change.
 
@@ -31,10 +29,11 @@ These are my preferences, built from my own projects. They're not universal trut
 | Example | What it is |
 | --- | --- |
 | [examples/CLAUDE.md](examples/CLAUDE.md) | A copy-ready global `CLAUDE.md` with placeholders for your own details |
-| [examples/hooks/](examples/hooks/) | Two `PreToolUse` hooks: one blocks AI attribution in commits and PRs, one guards destructive git and `rm` commands |
-| [examples/skills/](examples/skills/) | Three skills: [commit-pr](examples/skills/commit-pr/SKILL.md), [doc-review](examples/skills/doc-review/SKILL.md) and [dead-links](examples/skills/dead-links/SKILL.md) |
+| [examples/hooks/block-ai-attribution.sh](examples/hooks/block-ai-attribution.sh) | A `PreToolUse` hook that blocks AI attribution in commits and PRs |
+| [examples/hooks/git-safety.sh](examples/hooks/git-safety.sh) | A `PreToolUse` hook that guards destructive git and `rm` commands |
+| [Example skills](examples/skills/commit-pr/SKILL.md) | Three skills: [commit-pr](examples/skills/commit-pr/SKILL.md), [doc-review](examples/skills/doc-review/SKILL.md) and [dead-links](examples/skills/dead-links/SKILL.md) |
 
-## How the setup is layered
+## How to structure CLAUDE.md, rules, hooks and skills
 
 | Layer | Lives in | Loads | Holds |
 | --- | --- | --- | --- |
@@ -56,7 +55,7 @@ Before adding a rule, I ask:
 - Can a tool check it? Then it belongs in a lint config or a hook.
 - Is it about one stack? Then it goes in that stack's rules file.
 
-## How to adopt it
+## How to use these rules in your own setup
 
 1. **Pick rules, not the whole file.** Read a doc, and copy the rules whose "Why" matches a problem you've had. Each doc ends with a copy-ready snippet.
 2. **Paste them into your own `CLAUDE.md`.** `~/.claude/CLAUDE.md` applies to every project; a repo's `CLAUDE.md` applies to that repo only.
@@ -121,9 +120,35 @@ Start a new session and the skill is available as `/dead-links`. `commit-pr` set
 - **Comments explain why.** Never what, and never a number that will drift.
 - **Enforce what a script can check.** Prose rules get forgotten; hooks don't.
 
+## FAQ
+
+### What should go in a global CLAUDE.md?
+
+Only behaviour that holds in every project. Preferences that differ between projects belong in that repo's `CLAUDE.md`, and stack-specific rules go in path-scoped files under `~/.claude/rules/`. See [how the layers fit together](#how-to-structure-claudemd-rules-hooks-and-skills).
+
+### When should a rule be a hook instead of a line in CLAUDE.md?
+
+When a script can check it. Prose rules get forgotten; a `PreToolUse` hook runs every time at no context cost. See [Installing the example hooks](#installing-the-example-hooks).
+
+### How long should a CLAUDE.md file be?
+
+As short as you can make it. In my experience, the longer the file, the less reliably each rule is followed. Move stack-specific rules into path-scoped files under `~/.claude/rules/`.
+
 ## Contributing
 
 Suggestions are welcome, especially rules with a clear reason behind them. Read [CONTRIBUTING.md](CONTRIBUTING.md) first.
+
+## Related repositories
+
+- [AI Engineering Toolkit](https://github.com/arslanramay/ai-engineering-toolkit) — the wider list of tools for agents, MCP, RAG, local models and evaluation.
+- [Awesome AWS AI Engineering](https://github.com/arslanramay/awesome-aws-ai-engineering) — the same kind of list for AWS: Bedrock, AgentCore, Strands, SageMaker and CDK.
+- [Awesome GCP AI Engineering](https://github.com/arslanramay/awesome-gcp-ai-engineering) — the same kind of list for Google Cloud: ADK, A2A, Gemini, Vertex AI and Cloud Run.
+- [Awesome TypeScript AI Agents](https://github.com/arslanramay/awesome-typescript-ai-agents) — the same kind of list for agents built in TypeScript and Node.js.
+- [Production AI Backend](https://github.com/arslanramay/production-ai-backend) — a tested FastAPI reference service for putting an LLM behind an API: API keys, rate limits, idempotency, retries, streaming and evals.
+- [AI Agent Frameworks Compared](https://github.com/arslanramay/ai-agent-frameworks-compared) — one research-assistant agent built eight ways, with measured results and a decision guide.
+- [RAG Pipeline Cookbook](https://github.com/arslanramay/rag-pipeline-cookbook) — a RAG pipeline built from scratch in plain Python, from chunking to retrieval evals.
+- [MCP Server Cookbook](https://github.com/arslanramay/mcp-server-cookbook) — runnable lessons for building, securing, testing and deploying MCP servers in Python and TypeScript.
+- [LLM Evals and Guardrails Guide](https://github.com/arslanramay/llm-evals-and-guardrails-guide) — tested Python code for evals on LLM apps, RAG and agents, and guardrails against prompt injection.
 
 ## License
 
